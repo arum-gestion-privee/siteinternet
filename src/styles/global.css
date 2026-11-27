@@ -2678,3 +2678,10 @@ h3,
     justify-items: center;
   }
 }
+/* Des valeurs de famille, téléphone : numéros des chapitres centrés */
+@media (max-width: 860px) {
+  .chapter__n {
+    justify-self: center;
+    text-align: center;
+  }
+}
