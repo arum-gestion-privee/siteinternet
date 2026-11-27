@@ -286,4 +286,6 @@
 /* Recrutement : la phrase de droite remonte un peu par rapport au titre */
 .phero--lead-up .phero__aside {
   align-self: center;
+  /* centrée sur le titre blanc (la rubrique au-dessus du titre décale le centre de la colonne de gauche) */
+  transform: translateY(1.65rem);
 }
