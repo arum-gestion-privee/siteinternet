@@ -158,9 +158,8 @@ export function ObjectiveTabs() {
   }, [hash]);
   return (
     <ul className="ocards" aria-label="Vos objectifs">
-      {OBJECTIVES.map((o, i) => (
+      {OBJECTIVES.map((o) => (
         <li key={o.id} id={o.id} className={"ocard" + (o.id === active ? " is-target" : "")}>
-          <p className="ocard__kicker">Objectif {String(i + 1).padStart(2, "0")}</p>
           <h3 className="ocard__title">
             {o.verb} <span>{o.object}</span>
           </h3>
