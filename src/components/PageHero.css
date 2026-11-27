@@ -289,3 +289,13 @@
   /* centrée sur le titre blanc (la rubrique au-dessus du titre décale le centre de la colonne de gauche) */
   transform: translateY(1.65rem);
 }
+/* Se connaître, téléphone : le premier écran ne montre que le titre de la photo, la photo et le titre de la page ;
+   la citation commence juste en dessous */
+@media (max-width: 860px) {
+  .phero--after {
+    padding-top: 4rem;
+  }
+  .phero--after .phero__aside {
+    margin-top: 12svh;
+  }
+}
