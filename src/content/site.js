@@ -276,7 +276,7 @@ export const VALUES = {
   professionalism: fr(
     "Notre professionnalisme est lié à la diversité des expériences des fondateurs d'ARUM Gestion Privée. Nos expériences plurielles nous guident pour construire au quotidien l'approche sur-mesure que nous vous proposons et vous apporter la réactivité que vous attendez de nous.",
   ),
-  professionalismPhoto: { photo: "/img/equipe/marie-sandrine.webp", names: "Sandrine Cauvin et Marie Fernandes", roles: "Directeur des Investissements et Responsable Middle Office" },
+  professionalismPhoto: { photo: "/img/equipe/marie-sandrine.webp", names: "Marie Fernandes et Sandrine Cauvin", roles: "Responsable Middle Office et Directeur des Investissements" },
   freedomTitle: "Libre en droit, libre d'esprit",
   freedom: fr(
     "L'honnêteté nous anime à chaque instant, à chaque démarche, à chaque conseil. Nous sommes totalement libres d'esprit et en droit, de toute entité financière, d'assurance ou de gestion. Nous avons ainsi une totale liberté de jugement quant à ce qui convient à chacun de vous, qu'il s'agisse de la stratégie de départ ou des éventuels arbitrages à effectuer durant la vie de votre patrimoine. Ce principe est essentiel pour nous, il nous permet de vous garantir que notre première préoccupation est bien l'intérêt du client d'abord.",
