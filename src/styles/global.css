@@ -1662,11 +1662,12 @@ a.objective__card:hover {
   text-align: center;
 }
 .section--navy .team-intro p {
-  max-width: 44ch;
+  max-width: 52ch;
   font-family: var(--font-accent);
   font-weight: 500;
-  font-size: clamp(1.4rem, 1.05rem + 1.3vw, 2.1rem);
-  line-height: 1.35;
+  /* même taille que « Nous attachons beaucoup d'importance… » (citation de l'ouverture) */
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+  line-height: 1.4;
   color: #fff;
 }
 .team-intro .panel__bar {
