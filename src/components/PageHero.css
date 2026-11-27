@@ -283,3 +283,7 @@
     display: block;
   }
 }
+/* Recrutement : la phrase de droite remonte un peu par rapport au titre */
+.phero--lead-up .phero__aside {
+  align-self: center;
+}
