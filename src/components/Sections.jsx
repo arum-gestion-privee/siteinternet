@@ -146,44 +146,32 @@ const OBJECTIVE_ICONS = {
 };
 
 /**
- * Les quatre objectifs en menu dépliant (Le sur-mesure) : un clic sur un objectif fait apparaître son texte.
- * Chaque objectif garde l'ancre d'origine (/sur-mesure#transmettre…), qui l'ouvre directement.
+ * Les quatre objectifs en cartes (Le sur-mesure) : titre, sous-titre, texte ; le contour passe en orange au survol.
+ * Chaque carte garde l'ancre d'origine (/sur-mesure#transmettre…), qui la met en évidence.
  */
 export function ObjectiveTabs() {
   const { hash } = useLocation();
-  const [active, setActive] = useState(OBJECTIVES[0].id);
+  const [active, setActive] = useState(null);
   useEffect(() => {
     const id = hash.slice(1);
     if (OBJECTIVES.some((o) => o.id === id)) setActive(id);
   }, [hash]);
   return (
-    <ul className="ofold" aria-label="Vos objectifs">
-      {OBJECTIVES.map((o) => {
-        const open = o.id === active;
-        return (
-          <li key={o.id} className={"ofold__item" + (open ? " is-open" : "")}>
-            <button
-              type="button"
-              id={o.id}
-              className="ofold__head"
-              aria-expanded={open}
-              aria-controls={`ofold-${o.id}`}
-              onClick={() => setActive(open ? null : o.id)}
-            >
-              <span className="ofold__verb">{o.verb}</span>
-              <span className="ofold__object">{o.object}</span>
-            </button>
-            <div className="ofold__body" id={`ofold-${o.id}`} role="region" aria-labelledby={o.id} hidden={!open}>
-              <span className="ofold__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-                  {OBJECTIVE_ICONS[o.id]}
-                </svg>
-              </span>
-              <p>{o.text}</p>
-            </div>
-          </li>
-        );
-      })}
+    <ul className="ocards" aria-label="Vos objectifs">
+      {OBJECTIVES.map((o, i) => (
+        <li key={o.id} id={o.id} className={"ocard" + (o.id === active ? " is-target" : "")}>
+          <p className="ocard__kicker">Objectif {String(i + 1).padStart(2, "0")}</p>
+          <h3 className="ocard__title">
+            {o.verb} <span>{o.object}</span>
+          </h3>
+          <p className="ocard__text">{o.text}</p>
+          <span className="ocard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+              {OBJECTIVE_ICONS[o.id]}
+            </svg>
+          </span>
+        </li>
+      ))}
     </ul>
   );
 }

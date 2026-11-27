@@ -973,3 +973,13 @@
     width: 100%;
   }
 }
+
+/* « ARUM Gestion Privée » au-dessus de la promesse : en blanc, un peu plus haut */
+.hx__kicker--brand {
+  color: #fff;
+  margin-bottom: var(--space-md);
+  transform: translateY(-0.5rem);
+}
+.hx__content.is-in > .hx__kicker--brand {
+  transform: translateY(-0.5rem);
+}

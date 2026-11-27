@@ -2190,9 +2190,9 @@ h3,
   text-align: center;
   font-family: var(--font-accent);
   font-style: italic;
-  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.4rem);
-  line-height: 1.15;
-  color: var(--copper-light);
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4.4rem);
+  line-height: 1.12;
+  color: #fff;
 }
 @media (prefers-reduced-motion: no-preference) {
   .crowd-band--open .crowd__p {
@@ -2443,7 +2443,7 @@ h3,
   font-weight: 500;
 }
 .path .compare,
-.path .ofold {
+.path .ocards {
   width: 100%;
   margin-top: var(--space-lg);
   text-align: left;
@@ -2456,75 +2456,76 @@ h3,
   opacity: 1;
 }
 
-/* les quatre objectifs en menu dépliant : lignes centrées séparées par un filet ; l'objectif ouvert
-   s'éclaire sur un fond en verre et laisse apparaître son texte */
-.ofold {
+/* les quatre objectifs en cartes : verre sur bleu nuit, contour qui passe en orange au survol */
+.ocards {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
   width: 100%;
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
 }
-.ofold__item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  transition: background-color var(--dur-base);
-}
-.ofold__item.is-open {
+.ocard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
+  scroll-margin-top: 7rem;
+  transition:
+    border-color var(--dur-base),
+    background-color var(--dur-base),
+    transform var(--dur-base) var(--ease-out-expo),
+    box-shadow var(--dur-base);
 }
-.ofold__head {
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  width: 100%;
-  padding: clamp(1.4rem, 3vw, 2rem) 1rem;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity var(--dur-base);
+.ocard:hover,
+.ocard.is-target {
+  border-color: var(--copper-light);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 50px -30px rgba(5, 10, 30, 0.8);
 }
-.ofold__head:hover,
-.ofold__item.is-open .ofold__head {
-  opacity: 1;
-}
-.ofold__head:focus:not(:focus-visible) {
-  outline: none;
-}
-.ofold__verb {
+.ocard__kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--copper-light);
-  font-family: var(--font-accent);
-  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.1;
 }
-.ofold__object {
+.section--navy .ocard__title {
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem);
+  line-height: 1.12;
+  color: #fff;
+}
+.ocard__title span {
+  display: block;
+  font-style: italic;
+  font-size: 0.62em;
+  color: var(--copper-light);
+}
+.section--navy .ocard__text {
   font-size: var(--step-0);
+  line-height: 1.7;
   color: var(--on-navy-dim);
 }
-.ofold__body {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-md);
-  padding: 0 1rem clamp(1.6rem, 3vw, 2.4rem);
-  animation: ofold-in 0.6s var(--ease-out-expo) both;
-}
-.ofold__body[hidden] {
-  display: none;
-}
-.ofold__icon {
+.ocard__icon {
+  margin-top: auto;
+  padding-top: var(--space-sm);
   color: var(--copper-light);
 }
-.ofold__icon svg {
-  width: 30px;
-  height: 30px;
+.ocard__icon svg {
+  width: 28px;
+  height: 28px;
 }
-.section--navy .ofold__body p {
-  max-width: 54ch;
-  text-align: center;
-  font-size: var(--step-1);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
+@media (max-width: 700px) {
+  .ocards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* fil de lecture (toutes les pages sauf Nos décryptages) : trait court à gauche de l'écran, un point par partie,
@@ -2666,12 +2667,6 @@ h3,
   text-align: center;
   font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem);
   color: var(--copper-light);
-}
-@keyframes ofold-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
 }
 
 /* téléphone : photos des citations (Anne-Laure, Geneviève) centrées et plus grandes */

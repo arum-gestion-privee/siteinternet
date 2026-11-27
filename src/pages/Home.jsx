@@ -38,7 +38,7 @@ const PANELS = [
   {
     kicker: "Le sur-mesure",
     title: HOME.unique,
-    text: [`${HOME.uniqueEnd} ${HOME.introBis}`, HOME.strategy],
+    text: [fr(`Il y a peu de décisions plus importantes que la façon dont vous gérez et faites croître votre patrimoine. ${HOME.introBis}`), HOME.strategy],
     to: "/sur-mesure",
     link: "Découvrir le sur-mesure",
   },
@@ -107,7 +107,7 @@ export default function Home() {
         {/* premier écran : la promesse de la société */}
         <section className="hx__panel" data-step="ARUM Gestion Privée">
           <div className="hx__content" data-reveal>
-            <p className="hx__kicker">ARUM Gestion Privée</p>
+            <p className="hx__kicker hx__kicker--brand">ARUM Gestion Privée</p>
             <h2 className="hx__title">
               {HOME.title} <span className="accent">{HOME.titleEnd}</span>
             </h2>
