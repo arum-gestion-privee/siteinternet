@@ -59,6 +59,8 @@ modification validée y parte directement.
 `src/components/Forms.jsx` → fonctions Cloudflare Pages `functions/api/{contact,candidature,actualites}.js` → Brevo.
 **À configurer avant la mise en ligne** (Cloudflare Pages → Settings → Environment variables) : `BREVO_API_KEY`
 (secret), `MAIL_FROM` (expéditeur validé dans Brevo), `MAIL_TO` facultatif (par défaut contact@arumgestionprivee.com), `BREVO_LIST_ID` (liste « Actualités »).
+Newsletter : si `NEWSLETTER.brevoFormUrl` (`src/content/site.js`) contient l'adresse du formulaire Brevo (sibforms.com),
+l'inscription part directement chez Brevo, aussi sur l'aperçu GitHub (CSP : `connect-src` autorise `*.sibforms.com`).
 Sur l'aperçu GitHub Pages les fonctions n'existent pas : l'envoi échoue proprement (message + courriel).
 Bas de toutes les pages : `LicencesBand` (Nos agréments, dans `App.jsx`) puis le pied de page, qui contient « Recevez notre actualité » (`NewsSignup`, version compacte).
 

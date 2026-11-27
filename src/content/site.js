@@ -17,6 +17,12 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/company/11505552/",
 };
 
+// Lettre d'information : adresse d'envoi du formulaire d'inscription Brevo (Brevo → Formulaires → Partager →
+// adresse « https://….sibforms.com/serve/… » du code HTML). Vide : l'inscription passe par /api/actualites.
+export const NEWSLETTER = {
+  brevoFormUrl: "",
+};
+
 export const NAV = [
   { to: "/nous-connaitre", label: "Se connaître" },
   { to: "/agir-en-confiance", label: "Agir en confiance" },

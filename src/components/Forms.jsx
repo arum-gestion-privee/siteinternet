@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import LiquidButton from "./LiquidButton.jsx";
 import { IconArrow } from "./icons.jsx";
-import { CONTACT } from "../content/site.js";
+import { CONTACT, NEWSLETTER } from "../content/site.js";
 import "./Forms.css";
 
 /*
@@ -12,6 +12,21 @@ import "./Forms.css";
  */
 const api = (name) => `${import.meta.env.BASE_URL}api/${name}`;
 
+/**
+ * Inscription directe à la liste Brevo via son formulaire hébergé (aucune clé secrète). Brevo ne renvoie pas de
+ * réponse lisible depuis un autre site (mode « no-cors ») : seule une erreur réseau signale un échec.
+ */
+async function sendToBrevoForm(form) {
+  const src = new FormData(form);
+  if (src.get("site")) return; // piège à robots rempli : on ne transmet rien
+  const body = new FormData();
+  body.append("EMAIL", src.get("email"));
+  body.append("OPT_IN", "1");
+  body.append("email_address_check", "");
+  body.append("locale", "fr");
+  await fetch(NEWSLETTER.brevoFormUrl, { method: "POST", mode: "no-cors", body });
+}
+
 function useSubmit(name) {
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const onSubmit = async (e) => {
@@ -19,6 +34,12 @@ function useSubmit(name) {
     const form = e.currentTarget;
     setState("sending");
     try {
+      if (name === "actualites" && NEWSLETTER.brevoFormUrl) {
+        await sendToBrevoForm(form);
+        form.reset();
+        setState("done");
+        return;
+      }
       const res = await fetch(api(name), { method: "POST", body: new FormData(form) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || String(res.status));
