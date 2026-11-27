@@ -2673,3 +2673,12 @@ h3,
     transform: translateY(10px);
   }
 }
+
+/* téléphone : photos des citations (Anne-Laure, Geneviève) centrées et plus grandes */
+@media (max-width: 640px) {
+  .quote--center .quote__photo,
+  .quote .quote__photo {
+    justify-self: center;
+    width: min(70vw, 300px);
+  }
+}

@@ -9,6 +9,16 @@
 .lnav--fixed {
   position: fixed;
 }
+/* Téléphone : logo et boutons restent en haut de l'écran sur toutes les pages, sur un fondu bleu nuit */
+@media (max-width: 860px) {
+  .lnav {
+    position: fixed;
+    background: linear-gradient(180deg, rgba(18, 28, 64, 0.96) 0%, rgba(18, 28, 64, 0.85) 70%, rgba(18, 28, 64, 0) 100%);
+  }
+  .lnav--fixed {
+    background: linear-gradient(180deg, rgba(18, 28, 64, 0.6) 0%, rgba(18, 28, 64, 0) 100%);
+  }
+}
 
 .lnav__inner {
   display: grid;
