@@ -2678,3 +2678,10 @@ h3,
     width: min(70vw, 300px);
   }
 }
+/* Agir en confiance, téléphone : « Ils nous font confiance » centré */
+@media (max-width: 860px) {
+  .partners-sec .section__head {
+    text-align: center;
+    justify-items: center;
+  }
+}
