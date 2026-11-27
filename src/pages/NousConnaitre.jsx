@@ -102,7 +102,7 @@ export default function NousConnaitre() {
           </div>
           <div className="panel duo-cta__card reveal">
             <div>
-              <h2>Vous souhaitez nous rejoindre ?</h2>
+              <h2>Vous souhaitez nous rejoindre&nbsp;?</h2>
               <p>{TEAM_PAGE.join}</p>
             </div>
             <LiquidButton as="link" to="/recrutement" variant="copper" iconRight={<IconArrow />}>

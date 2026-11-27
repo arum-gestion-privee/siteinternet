@@ -3,7 +3,7 @@ import PageHero from "../components/PageHero.jsx";
 import { ContactForm } from "../components/Forms.jsx";
 import { TeamCrowd } from "../components/Sections.jsx";
 import { IconPhone, IconMail, IconPin } from "../components/icons.jsx";
-import { CONTACT } from "../content/site.js";
+import { CONTACT, fr } from "../content/site.js";
 
 export default function Contact() {
   return (
@@ -43,7 +43,7 @@ export default function Contact() {
         </div>
         <div className="shell form-shell contact__form">
           <h2 className="contact__title">Nous écrire</h2>
-          <p className="body">Vous préférez nous laisser vos coordonnées ? Notre formulaire vous permet d’être rappelé.</p>
+          <p className="body">{fr("Vous préférez nous laisser vos coordonnées ? Notre formulaire vous permet d’être rappelé.")}</p>
           <ContactForm />
         </div>
       </section>
