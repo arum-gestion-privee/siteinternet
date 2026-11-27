@@ -271,3 +271,15 @@
   line-height: 1.35;
   color: #fff;
 }
+/* logo centré en haut de l'ouverture (Contact) */
+.phero__motif--top {
+  display: block;
+  margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+  height: clamp(6rem, 11vw, 9rem);
+  opacity: 1;
+}
+@media (max-width: 860px) {
+  .phero__motif--top {
+    display: block;
+  }
+}

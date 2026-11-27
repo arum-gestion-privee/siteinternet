@@ -4,9 +4,10 @@ import "./PageHero.css";
  * Ouverture des pages intérieures (construction Hottinger Gaultier) : à gauche la rubrique en italique et le
  * grand titre, à droite le logo et l'introduction. La nav liquide flotte par-dessus.
  */
-export default function PageHero({ kicker, title, lead, body, quote = false, motif = true, logo = false, below, step, className = "", children }) {
+export default function PageHero({ kicker, title, lead, body, quote = false, motif = true, motifTop = false, logo = false, below, step, className = "", children }) {
   return (
     <section className={"phero " + className} data-step={step ?? kicker ?? title}>
+      {motifTop && <img className="phero__motif phero__motif--top" src="/brand/symbole.svg" alt="" aria-hidden="true" width="194" height="245" />}
       <div className="shell phero__inner">
         <div className="phero__main">
           {kicker && <p className="phero__kicker">{kicker}</p>}
