@@ -2761,9 +2761,8 @@ h3,
 .approach__left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-self: stretch;
-  gap: var(--space-xl);
+  justify-content: center;
+  gap: var(--space-md);
 }
 .section--navy .approach .approach__duo .approach__left p {
   max-width: 52ch;
@@ -2772,11 +2771,10 @@ h3,
   color: var(--on-navy-dim);
 }
 .section--navy .approach .approach__duo .approach__left .approach__fo {
-  margin-bottom: 2.4rem;
   font-family: var(--font-accent);
   font-style: italic;
-  font-size: var(--step-2);
-  line-height: 1.35;
+  font-size: calc(var(--step-0) + 0.125rem);
+  line-height: 1.6;
   color: var(--copper-light);
 }
 /* les trois temps : guillemet orange devant le titre, début en gras, dernière phrase en italique */
