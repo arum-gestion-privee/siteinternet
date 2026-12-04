@@ -11,7 +11,15 @@ const fmt = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", mon
  * la suite est découpée en paragraphes de 2 à 3 phrases (coupure après « . ! ? » suivis d'une majuscule,
  * ce qui épargne « art. 894 », « L. 132-13 », « ch. réunies »…).
  */
+const truncated = (a) =>
+  a.summary.endsWith("…") && a.quote.replace(/\s+/g, " ").startsWith(a.summary.slice(0, 40));
+
 function splitBody(text) {
+  // texte repris avec ses paragraphes d'origine (sauts de ligne) : le premier sert de chapô
+  if (text.includes("\n")) {
+    const [lead, ...paras] = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    return { lead, paras };
+  }
   const sentences = text.split(/(?<=[.!?…])\s+(?=[«A-ZÀÂÉÈÊÎÔÛÇ])/u);
   const [lead, ...rest] = sentences;
   const paras = [];
@@ -56,7 +64,8 @@ export default function Article({ article: a }) {
             <Link to="/actualites">Nos décryptages</Link>
           </p>
           <h1>{a.title}</h1>
-          {a.summary && <p className="arthead__lead">{a.summary}</p>}
+          {/* chapô : le résumé, sauf s'il n'est que le début tronqué du texte */}
+          {a.summary && !truncated(a) && <p className="arthead__lead">{a.summary}</p>}
           <p className="arthead__meta">
             <strong>ARUM Gestion Privée</strong>
             {a.date && (

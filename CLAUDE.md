@@ -68,7 +68,8 @@ Bas de toutes les pages : `LicencesBand` (Nos agréments, dans `App.jsx`) puis l
 ## Où modifier quoi
 | Sujet | Fichier |
 |---|---|
-| Tous les textes, équipe, objectifs, chiffres, actualités, partenaires | `src/content/site.js` |
+| Tous les textes, équipe, objectifs, chiffres, partenaires | `src/content/site.js` |
+| Articles « Nos décryptages » (83, repris de l'ancien site) | `src/content/news.js` |
 | FAQ du pied de page | `src/content/faq.js` |
 | Mentions légales, confidentialité | `src/content/legal.js` |
 | Accueil | `src/pages/Home.jsx` + `Home.css` |
@@ -80,10 +81,10 @@ Bas de toutes les pages : `LicencesBand` (Nos agréments, dans `App.jsx`) puis l
 | SEO / données structurées | `src/components/Seo.jsx`, `index.html`, `scripts/postbuild.mjs` |
 
 ## En suspens / à confirmer
-1. **Bloquant avant la bascule du domaine** : 6 des 28 articles sont repris (pages `/articles/<slug>`, même adresse
-   que l'ancien site, texte fourni par l'utilisateur, champ `quote` de `NEWS` dans `src/content/site.js`, photos dans
-   `public/img/articles`). Restent 22 articles ; l'ancien site n'est pas accessible depuis la session cloud
-   (réseau bloqué) : l'utilisateur colle les textes. Articles Cessions SPI et CDHR sans date ni résumé.
+1. Articles : les 83 articles de l'ancien site sont repris (décembre 2026) dans `src/content/news.js` (texte mot pour
+   mot, dates, résumés, même adresse `/articles/<slug>`) ; les 6 fournis à la main (`NEWS_EDITED`, `site.js`) priment.
+   Images : les photos d'origine (cdn.prod.website-files.com, bloqué depuis la session) sont remplacées par les
+   5 photos de `public/img/articles`, réparties automatiquement : à remplacer si l'utilisateur fournit les originales.
 2. Statut **MIF2** (conseil indépendant ou non : le site évite le mot « indépendant »), **n° de TVA**,
    document d'entrée en relation : la lettre d'entrée en relation de janvier 2026 est dans `~/Downloads`.
 3. Siège fixé au 82 avenue Marceau (choix de l'utilisateur) : vérifier le Kbis.

@@ -2,6 +2,8 @@
 // Toute modification de texte se fait ici ; la typographie française est appliquée par fr().
 
 const NB = " ";
+import { NEWS_RAW } from "./news.js";
+
 export const fr = (s) =>
   String(s)
     .replace(/'/g, "’")
@@ -285,8 +287,8 @@ export const VALUES = {
 
 // Actualités : un article dont le texte est repris (champ `quote`) a sa page sur ce site, à la même
 // adresse que sur l'ancien (/articles/…) ; les autres pointent encore vers l'ancien site.
-const OLD = "https://www.arumgestionprivee.com/articles/";
-export const NEWS = [
+// Articles dont le texte a été fourni par l'utilisateur : ils priment sur la reprise automatique (news.js).
+const NEWS_EDITED = [
   {
     date: "2026-09-21",
     title: "Assurance-vie souscrite à 86 ans : peut-elle être requalifiée de donation indirecte ? Le juge tranche…",
@@ -333,7 +335,12 @@ export const NEWS = [
     image: "/img/articles/notre-dame.webp",
     quote: "La CDHR, codifiée à l'article 224 du CGI, vise à garantir une imposition minimale de 20 % au titre de l'impôt sur le revenu pour les foyers dont le revenu fiscal de référence excède 250 000 € (personne seule) ou 500 000 € (couple soumis à imposition commune), et dont le taux moyen d'imposition est inférieur à 20 % de ce revenu de référence. Les commentaires publiés précisent notamment les règles de territorialité applicables à cet impôt, en cas de résidence ou de transfert de résidence à l'étranger, ainsi que les revenus entrant dans l'assiette de calcul. Les revenus exceptionnels, c'est-à-dire ceux excédant la moyenne des trois années précédentes, ne sont retenus qu'à hauteur d'un quart de leur montant, afin d'éviter qu'un gain ponctuel ne déclenche une forte imposition. Particularité du dispositif : un acompte de 95 % doit être versé entre le 1er et le 15 décembre de l'année d'imposition, sous peine d'une majoration de 20 % en cas d'omission ou d'erreur d'estimation supérieure à 20 %. Cette contribution s'ajoute aux impôts déjà existants comme la CEHR, renforçant la nécessité pour les contribuables concernés d'anticiper leur niveau de revenus annuel. Cette actualité illustre l'importance d'anticiper sa situation fiscale et d'être bien accompagné pour déterminer son entrée dans le champ d'application de la CDHR et sécuriser sa déclaration !",
   },
-].map((n) => ({
+];
+
+export const NEWS = NEWS_RAW.map((r) => {
+  const e = NEWS_EDITED.find((x) => x.slug === r.slug) || {};
+  return { ...r, ...Object.fromEntries(Object.entries(e).filter(([, v]) => v != null)) };
+}).map((n) => ({
   ...n,
   // temps de lecture estimé : 220 mots par minute (titre + chapô + texte), arrondi à la minute supérieure
   readingTime: Math.max(1, Math.ceil(`${n.title} ${n.summary || ""} ${n.quote || ""}`.split(/\s+/).filter(Boolean).length / 220)),
