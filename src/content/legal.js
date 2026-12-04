@@ -1,7 +1,7 @@
 import { fr } from "./site.js";
 
-// Mentions légales reprises du site actuel. Points à confirmer avant mise en ligne :
-// - hébergeur : à mettre à jour selon l'hébergement retenu (variables VITE_HOST_*).
+// Mentions légales reprises du site actuel, complétées (décembre 2026) : n° de TVA, siège (Kbis), hébergeur
+// Cloudflare et conseil en investissement indépendant, confirmés par l'utilisateur.
 const HOST_NAME = import.meta.env.VITE_HOST_NAME || "Cloudflare, Inc.";
 const HOST_ADDRESS =
   import.meta.env.VITE_HOST_ADDRESS || "101 Townsend Street, San Francisco, CA 94107, États-Unis";
@@ -14,7 +14,7 @@ export const MENTIONS = {
   sections: [
     s(
       "Éditeur",
-      "Le propriétaire et éditeur de ce site est la société ARUM Gestion Privée, SAS au capital de 30 000 euros, inscrite au Registre du Commerce et des Sociétés de Paris sous le n° 801 559 576. Siège social : 82, avenue Marceau, 75008 Paris. Tél. : 01 75 43 66 50.",
+      "Le propriétaire et éditeur de ce site est la société ARUM Gestion Privée, SAS au capital de 30 000 euros, inscrite au Registre du Commerce et des Sociétés de Paris sous le n° 801 559 576. Siège social : 82, avenue Marceau, 75008 Paris. N° de TVA intracommunautaire : FR46801559576. Tél. : 01 75 43 66 50.",
       "Responsable de la publication : Anne-Laure Boccon-Gibod, Directeur général. Responsables éditoriaux : Anne-Laure Boccon-Gibod, Patrick Werner.",
       "Courriel : contact@arumgestionprivee.com",
     ),
@@ -27,6 +27,7 @@ export const MENTIONS = {
       "• conseiller en investissements financiers, adhérent à la Chambre Nationale des Conseils en Gestion de Patrimoine, association agréée par l'Autorité des Marchés Financiers ;",
       "• activité de démarchage bancaire et financier ;",
       "• activité de transaction sur immeubles et fonds de commerce, carte T professionnelle n° CPI 7501 2017 000 017 572, délivrée par la CCI de Paris Île-de-France.",
+      "Le conseil en investissement est fourni de manière indépendante.",
       "Garantie financière et assurance responsabilité civile professionnelle n° 118.263.166 auprès de la Compagnie MMA IARD Assurances Mutuelles / MMA IARD, 14, boulevard Marie-et-Alexandre-Oyon, 72030 Le Mans Cedex 9.",
       "Ne peut recevoir aucun fonds, effet ou valeur.",
     ),

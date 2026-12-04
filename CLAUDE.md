@@ -85,14 +85,12 @@ Bas de toutes les pages : `LicencesBand` (Nos agréments, dans `App.jsx`) puis l
    mot, dates, résumés, même adresse `/articles/<slug>`) ; les 6 fournis à la main (`NEWS_EDITED`, `site.js`) priment.
    Images : les photos d'origine (cdn.prod.website-files.com, bloqué depuis la session) sont remplacées par les
    5 photos de `public/img/articles`, réparties automatiquement : à remplacer si l'utilisateur fournit les originales.
-2. Statut **MIF2** (conseil indépendant ou non : le site évite le mot « indépendant »), **n° de TVA**,
-   document d'entrée en relation : la lettre d'entrée en relation de janvier 2026 est dans `~/Downloads`.
-3. Siège fixé au 82 avenue Marceau (choix de l'utilisateur) : vérifier le Kbis.
+2. Confirmé (décembre 2026) : conseil en investissement **indépendant** (mention ajoutée aux mentions légales),
+   n° de TVA FR46801559576, siège 82 avenue Marceau 75008 Paris (Kbis), hébergeur Cloudflare.
 4. Chiffre « 6 » (site actuel) ou « 7 » personnes (page équipe) : 7 retenu.
 5. « Recevez notre actualité » (lettre d'information) non reprise : à brancher (ex. Brevo, comme Ernest).
 6. Formulaires internes (Typeform abandonné) : brancher Brevo (voir « Formulaires »), relire la mention
    « Confidentialité » mise à jour.
-7. Hébergeur à confirmer dans les mentions légales (Cloudflare par défaut).
 8. Partenaires : Rohan Invest retiré ; BNP Paribas Cardif, Generali Luxembourg, Wealins, AG2R La Mondiale France, Swissquote
    ajoutés avec leurs logos (convertis en blanc sur fond transparent, comme les autres).
 10. Accueil refait comme celui de Hottinger Gaultier : vue des bureaux (Arc de Triomphe, `public/img/accueil`) en fond
