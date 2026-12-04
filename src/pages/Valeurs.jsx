@@ -29,7 +29,7 @@ export default function Valeurs() {
               <p>{VALUES.lead}</p>
             </blockquote>
             <figcaption>
-              <strong>{al.name}</strong> · {al.role}
+              <strong>{al.name}</strong> <span>{al.role}</span>
               <a className="member__linkedin" href={al.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Profil LinkedIn de ${al.name} (nouvel onglet)`}>
                 <IconLinkedIn />
               </a>
@@ -62,7 +62,7 @@ export default function Valeurs() {
             <span className="chapter__n">02</span>
             <div className="chapter__head">
               <h2>Diversité des expériences</h2>
-              <p className="chapter__lead">{VALUES.professionalism}</p>
+              <p className="chapter__body">{VALUES.professionalism}</p>
             </div>
             <Portrait {...VALUES.professionalismPhoto} cta={null} className="chapter__portrait" />
           </li>

@@ -243,8 +243,8 @@ export const APPROACH = {
       n: "03",
       title: "Sur-mesure",
       text: [
-        "Notre offre d'ingénierie financière se traduit par un conseil sur-mesure d'allocation financière en fonction notamment de votre horizon de placement et de votre appétence au risque. Nous optimisons pour vous performance environnementale, performance financière et niveau de risque.",
-        "Notre expérience des crises financières et des chocs boursiers nous permet d'adapter vos allocations afin de tirer le meilleur parti des périodes de baisse (et de hausse). Nous vous proposons également des sources de diversification de vos investissements grâce à notre sélection rigoureuse d'offres de private equity, d'immobilier (notamment foncières) et d'actifs vous permettant de contribuer aux enjeux de la transition énergétique et environnementale.",
+        "Notre offre d'ingénierie financière se traduit par un conseil sur-mesure d'allocation financière en fonction notamment de votre horizon de placement et de votre appétence au risque. Nous optimisons pour vous performance environnementale, performance financière et niveau de risque. Notre expérience des crises financières et des chocs boursiers nous permet d'adapter vos allocations afin de tirer le meilleur parti des périodes de baisse (et de hausse).",
+        "Nous vous proposons également des sources de diversification de vos investissements grâce à notre sélection rigoureuse d'offres de private equity, d'immobilier (notamment foncières) et d'actifs vous permettant de contribuer aux enjeux de la transition énergétique et environnementale.",
       ],
     },
   ].map((s) => ({ ...s, text: s.text.map(fr) })),

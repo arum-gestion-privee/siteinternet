@@ -1,22 +1,19 @@
 .lnav {
-  /* Absolue : la barre reste en haut de page et ne suit pas le défilement. */
-  position: absolute;
+  /* Fixe : le logo, la liquid bar et les boutons suivent le lecteur sur toutes les pages,
+     sur un fondu bleu nuit (l'accueil garde un fondu plus léger, sur la photo) */
+  position: fixed;
   inset: 0 0 auto 0;
+  background: linear-gradient(180deg, rgba(18, 28, 64, 0.94) 0%, rgba(18, 28, 64, 0.8) 65%, rgba(18, 28, 64, 0) 100%);
   z-index: var(--z-nav);
   padding-block: clamp(0.9rem, 2vw, 1.4rem);
 }
-/* Accueil : la barre et le logo restent en haut de l'écran pendant le défilement */
 .lnav--fixed {
-  position: fixed;
+  background: linear-gradient(180deg, rgba(18, 28, 64, 0.6) 0%, rgba(18, 28, 64, 0) 100%);
 }
-/* Téléphone : logo et boutons restent en haut de l'écran sur toutes les pages, sur un fondu bleu nuit */
+/* Téléphone : fondu un peu plus opaque */
 @media (max-width: 860px) {
-  .lnav {
-    position: fixed;
+  .lnav:not(.lnav--fixed) {
     background: linear-gradient(180deg, rgba(18, 28, 64, 0.96) 0%, rgba(18, 28, 64, 0.85) 70%, rgba(18, 28, 64, 0) 100%);
-  }
-  .lnav--fixed {
-    background: linear-gradient(180deg, rgba(18, 28, 64, 0.6) 0%, rgba(18, 28, 64, 0) 100%);
   }
 }
 

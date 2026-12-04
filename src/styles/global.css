@@ -2685,3 +2685,119 @@ h3,
     text-align: center;
   }
 }
+
+/* ===== citations : gros guillemets orange à côté du texte, nom en Playfair décalé à gauche, fonction en orange ===== */
+.quote blockquote,
+.lead-quote--mark blockquote {
+  position: relative;
+  margin: 0;
+  padding-left: clamp(2.6rem, 4vw, 3.6rem);
+}
+.quote blockquote p::before,
+.lead-quote--mark blockquote p::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: clamp(3.6rem, 5vw, 5rem);
+  line-height: 0.85;
+  color: var(--copper-light);
+}
+.quote figcaption strong,
+.lead-quote figcaption strong,
+.portrait figcaption strong {
+  font-family: var(--font-accent);
+  font-weight: 500;
+  font-size: var(--step-1);
+}
+.quote figcaption span,
+.quote--light figcaption span,
+.section--navy .lead-quote figcaption span,
+.section--navy .portrait figcaption span {
+  color: var(--copper-light);
+}
+.lead-quote figcaption {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 0.6rem;
+  row-gap: 0.2rem;
+}
+.lead-quote figcaption span {
+  grid-column: 1;
+}
+.lead-quote figcaption .member__linkedin {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Se connaître : gros guillemets orange au début de chaque citation de l'équipe */
+.member__quote {
+  position: relative;
+  border-left: 0;
+  padding-left: clamp(3.6rem, 5vw, 4.6rem);
+}
+.member__quote::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: -0.05em;
+  font-family: var(--font-accent);
+  font-size: clamp(6rem, 8vw, 8rem);
+  line-height: 0.85;
+  color: var(--copper-light);
+}
+
+/* Agir en confiance : texte d'introduction sous le filet, phrase family-office en orange */
+.section--navy .approach .approach__intro {
+  max-width: 60ch;
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+.approach__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--space-xl);
+}
+.section--navy .approach .approach__duo .approach__left p {
+  max-width: 52ch;
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--on-navy-dim);
+}
+.section--navy .approach .approach__duo .approach__left .approach__fo {
+  margin-bottom: 2.4rem;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.35;
+  color: var(--copper-light);
+}
+/* les trois temps : guillemet orange devant le titre, début en gras, dernière phrase en italique */
+.phrase__title::before {
+  content: "“";
+  margin-right: 0.12em;
+  color: var(--copper-light);
+}
+.section--navy .phrase__text strong {
+  font-weight: 600;
+  color: #fff;
+}
+.section--navy .phrase__text .phrase__end {
+  font-style: italic;
+}
+
+/* Des valeurs de famille : paragraphes en gris des trois chapitres plus petits */
+.section--navy .chapter__body {
+  font-size: var(--step-0);
+  line-height: 1.7;
+}
+.chapter__lead + .chapter__body {
+  margin-top: var(--space-sm);
+}
