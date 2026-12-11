@@ -7,6 +7,11 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "keep_vars": true,
+  // Variables non secrètes. BREVO_API_KEY n'est JAMAIS écrite ici : elle reste un « Secret » dans Cloudflare.
+  "vars": {
+    "BREVO_LIST_ID": "13",
+    "MAIL_FROM": "contact@arumgestionprivee.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
