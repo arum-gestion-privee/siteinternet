@@ -77,7 +77,7 @@ Bas de toutes les pages : `LicencesBand` (Nos agréments, dans `App.jsx`) puis l
 | Sujet | Fichier |
 |---|---|
 | Tous les textes, équipe, objectifs, chiffres, partenaires | `src/content/site.js` |
-| Articles « Nos décryptages » (82, repris de l'ancien site) | `src/content/news.js` |
+| Articles « Nos décryptages » (83, repris de l'ancien site) | `src/content/news.js` |
 | FAQ du pied de page | `src/content/faq.js` |
 | Mentions légales, confidentialité | `src/content/legal.js` |
 | Accueil | `src/pages/Home.jsx` + `Home.css` |
