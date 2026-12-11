@@ -8,7 +8,8 @@ Aucun secret ici.
 Refonte de https://www.arumgestionprivee.com (cabinet de conseil en gestion de patrimoine, Paris 8e,
 SAS, ORIAS 14003105, CIF adhérent CNCGP) dans l'esprit du site ERNEST 1895 (`~/Desktop/Pharma`).
 Site statique : **Vite 8 + React 19 + react-router + vite-react-ssg** (pages prérendues), CSS maison.
-Rien n'est publié : l'ancien site Webflow reste en ligne.
+**En ligne depuis le 11 décembre 2026** sur https://www.arumgestionprivee.com (Cloudflare Worker `siteinternet`,
+DNS chez Cloudflare, domaine enregistré chez Gandi). Chaque envoi sur `main` met le site à jour automatiquement.
 
 ## Règles fixées avec l'utilisateur (à respecter)
 - **Français**, messages courts ; l'utilisateur dirige par petites demandes visuelles. Vérifier avant de livrer
