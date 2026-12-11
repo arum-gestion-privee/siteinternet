@@ -15,7 +15,8 @@ export async function onRequestPost({ request, env }) {
       updateEnabled: true,
     });
     return json({ ok: true });
-  } catch {
+  } catch (e) {
+    console.error(e.message);
     return json({ ok: false, error: "envoi" }, 502);
   }
 }

@@ -35,7 +35,8 @@ export async function onRequestPost({ request, env }) {
       attachment: { name: `CV ${data.nom}.${ext}`.replace(/[^\p{L}\p{N} ._-]/gu, ""), content: btoa(binary) },
     });
     return json({ ok: true });
-  } catch {
+  } catch (e) {
+    console.error(e.message);
     return json({ ok: false, error: "envoi" }, 502);
   }
 }

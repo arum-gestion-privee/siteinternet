@@ -17,7 +17,8 @@ export async function onRequestPost({ request, env }) {
       text: `Nom : ${data.nom}\nCourriel : ${data.email}\nTéléphone : ${data.telephone || "—"}\n\n${data.message}`,
     });
     return json({ ok: true });
-  } catch {
+  } catch (e) {
+    console.error(e.message);
     return json({ ok: false, error: "envoi" }, 502);
   }
 }

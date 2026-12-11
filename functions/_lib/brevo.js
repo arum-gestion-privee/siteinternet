@@ -37,9 +37,12 @@ export async function brevo(env, path, payload) {
     body: JSON.stringify(payload),
   });
   // 204 / 201 : succès ; 400 « duplicate » pour un contact déjà inscrit : traité comme un succès
-  if (!res.ok && !(res.status === 400 && (await res.text()).includes("duplicate"))) {
-    throw new Error(`Brevo ${res.status}`);
-  }
+  if (res.ok) return;
+  const body = await res.text();
+  if (res.status === 400 && body.includes("duplicate")) return;
+  // Visible dans Cloudflare : Worker → Logs (ex. 401 « unrecognised IP address », expéditeur non validé…)
+  console.error(`Brevo ${path} : ${res.status} ${body.slice(0, 300)}`);
+  throw new Error(`Brevo ${res.status}`);
 }
 
 export const sendMail = (env, { subject, text, replyTo, attachment }) =>
