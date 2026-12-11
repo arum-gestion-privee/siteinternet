@@ -66,8 +66,8 @@ export default function NousConnaitre() {
                 <blockquote className="member__quote">
                   <p>{m.quote}</p>
                 </blockquote>
-                {m.bio.map((p) => (
-                  <p key={p} className="body">
+                {m.bio.map((p, i) => (
+                  <p key={p} className={i === m.bio.length - 1 ? "body member__perso" : "body"}>
                     {p}
                   </p>
                 ))}

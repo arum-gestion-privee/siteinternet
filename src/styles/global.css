@@ -2784,6 +2784,12 @@ h3,
 }
 .section--navy .phrase__text .phrase__end {
   font-style: italic;
+  color: var(--copper-light);
+}
+.member__perso,
+.section--navy .member__perso {
+  color: var(--copper-light);
+  font-style: italic;
 }
 
 /* Des valeurs de famille : paragraphes en gris des trois chapitres plus petits */

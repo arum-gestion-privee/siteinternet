@@ -35,7 +35,7 @@ export default function SurMesure() {
         <div className="shell">
         <ol className="path">
           <li className="path__step" data-step="Une relation de proximité">
-            <h2>Notre objectif : construire avec vous une relation de proximité</h2>
+            <h2>Construire avec vous une relation de proximité</h2>
             <p className="path__text">{DIFFERENCE.text}</p>
           </li>
           <li className="path__step" data-step="Ce qui nous différencie">
