@@ -6,3 +6,6 @@
 /blog                /actualites       301
 /blog/*              /actualites       301
 /index.html          /                 301
+
+# Article retiré (décembre 2026) → liste des décryptages
+/articles/nantissement-et-pret-garanti   /actualites   301
