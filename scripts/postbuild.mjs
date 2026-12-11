@@ -15,20 +15,27 @@ const walk = (d) => readdirSync(d).forEach((f) => {
 });
 walk(DIST);
 
-const hashes = new Set();
+// Les petits scripts en ligne de vite-react-ssg (données d'hydratation) sont sortis dans des fichiers
+// /assets/i-<empreinte>.js : la CSP peut alors s'en tenir à script-src 'self' (une liste d'empreintes
+// dépassait la longueur maximale d'un en-tête chez Cloudflare, qui l'ignorait).
+const BASE = (process.env.BASE_PATH || "/").replace(/\/?$/, "/");
+const inlineFiles = new Set();
 for (const file of htmlFiles) {
-  const html = readFileSync(file, "utf8");
-  for (const m of html.matchAll(/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/g)) {
-    hashes.add(`'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
-  }
+  let html = readFileSync(file, "utf8");
+  html = html.replace(/<script(?![^>]*\b(?:src=|type=))([^>]*)>([\s\S]*?)<\/script>/g, (_, attrs, code) => {
+    const name = `i-${createHash("sha256").update(code).digest("hex").slice(0, 12)}.js`;
+    if (!inlineFiles.has(name)) writeFileSync(join(DIST, "assets", name), code);
+    inlineFiles.add(name);
+    return `<script${attrs} src="${BASE}assets/${name}"></script>`;
+  });
+  writeFileSync(file, html);
   if (/\sstyle="/.test(html)) console.warn(`⚠ attribut style en ligne (bloqué par la CSP) : ${file}`);
 }
 
 // Page servie par l'hébergeur pour toute adresse inconnue.
 copyFileSync(join(DIST, "404", "index.html"), join(DIST, "404.html"));
 
-const headersPath = join(DIST, "_headers");
-writeFileSync(headersPath, readFileSync(headersPath, "utf8").replace("__JSONLD_HASH__", [...hashes].join(" ")));
+
 
 const pages = htmlFiles
   .map((f) => "/" + relative(DIST, f).replace(/index\.html$/, "").replace(/\.html$/, ""))
@@ -105,4 +112,4 @@ ${NEWS.map((n) => `- ${n.title}${n.date ? ` (${n.date})` : ""}`).join("\n")}
 Les informations de ce site sont fournies à titre d'information générale et ne constituent pas un conseil en investissement personnalisé.
 `.replace(/ /g, " ");
 writeFileSync(join(DIST, "llms.txt"), llms);
-console.log(`postbuild : ${pages.length} pages, ${hashes.size} script(s) en ligne autorisé(s) par empreinte, llms.txt ${llms.length} car.`);
+console.log(`postbuild : ${pages.length} pages, ${inlineFiles.size} script(s) en ligne sortis en fichiers, llms.txt ${llms.length} car.`);

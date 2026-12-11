@@ -55,6 +55,13 @@ automatiquement à chaque envoi sur `main` (`.github/workflows/pages.yml`, `BASE
 Réglage GitHub requis : Settings → Pages → Source = « GitHub Actions ». L'utilisateur a demandé que chaque
 modification validée y parte directement.
 
+## Hébergement Cloudflare (Worker)
+Le projet Cloudflare est un **Worker** (Workers Builds : `npm run build` puis `npx wrangler deploy`), configuré par
+`wrangler.jsonc` : `dist/` servi en fichiers statiques (`_headers`, `_redirects` appliqués), `worker/index.js` reprend
+les fonctions de `functions/` (formulaires `/api/*`, sans www → www, noindex sur *.workers.dev / *.pages.dev).
+Variables à régler dans Worker → Settings → Variables and Secrets (`keep_vars` : un déploiement ne les efface pas).
+Les scripts en ligne de vite-react-ssg sont sortis en fichiers `/assets/i-*.js` (postbuild) : CSP `script-src 'self'`.
+
 ## Formulaires (contact, candidature, « Recevez notre actualité »)
 `src/components/Forms.jsx` → fonctions Cloudflare Pages `functions/api/{contact,candidature,actualites}.js` → Brevo.
 **À configurer avant la mise en ligne** (Cloudflare Pages → Settings → Environment variables) : `BREVO_API_KEY`

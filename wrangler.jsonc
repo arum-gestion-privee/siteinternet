@@ -1,0 +1,18 @@
+// Déploiement Cloudflare Workers : le site construit (dist/) est servi comme fichiers statiques,
+// worker/index.js gère les formulaires et les redirections. _headers et _redirects de dist/ s'appliquent.
+// Les variables (BREVO_API_KEY en secret, MAIL_FROM, BREVO_LIST_ID, MAIL_TO) se règlent dans Cloudflare :
+// Worker → Settings → Variables and Secrets ; keep_vars évite qu'un déploiement les efface.
+{
+  "name": "siteinternet",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}
