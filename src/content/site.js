@@ -156,6 +156,7 @@ export const TEAM = [
   },
   {
     slug: "constance-grenouilleau",
+    linkedin: "https://www.linkedin.com/in/constancegrenouilleau/",
     name: "Constance Grenouilleau",
     role: "Conseillère Gestion Privée",
     photo: "/img/equipe/constance-portrait.webp",
