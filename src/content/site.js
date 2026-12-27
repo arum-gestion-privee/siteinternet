@@ -78,12 +78,12 @@ export const HOME_PEOPLE = {
   marie: { photo: "/img/equipe/marie.webp", names: "Marie Fernandes", roles: "Responsable Middle Office", quote: fr("Être à votre écoute et anticiper vos interrogations.") },
 };
 
-// Chiffres d'origine. Le site actuel indique « 6 » personnes, mais la page équipe en présente 7 : à confirmer.
+// Chiffres d'origine. Équipe de 8 personnes depuis l'arrivée de Constance (novembre 2026).
 export const FIGURES = [
   { value: "+50", unit: "ans", label: "d'expériences cumulées", icon: "/img/icones/chiffre-experience.png" },
   { value: "2014", label: "Création d'ARUM Gestion Privée", icon: "/img/icones/chiffre-creation.png" },
   { value: "+100", label: "Entrepreneurs et familles accompagnés", icon: "/img/icones/chiffre-familles.png" },
-  { value: "7", label: "Personnes dédiées à l'organisation de votre patrimoine", icon: "/img/icones/chiffre-equipe.png" },
+  { value: "8", label: "Personnes dédiées à l'organisation de votre patrimoine", icon: "/img/icones/chiffre-equipe.png" },
 ].map((f) => ({ ...f, label: fr(f.label) }));
 
 export const OBJECTIVES = [
@@ -155,6 +155,18 @@ export const TEAM = [
     ],
   },
   {
+    slug: "constance-grenouilleau",
+    name: "Constance Grenouilleau",
+    role: "Conseillère Gestion Privée",
+    photo: "/img/equipe/constance-portrait.webp",
+    crowdPhoto: "/img/equipe/constance.webp",
+    quote: "Le patrimoine est une histoire de vie, avant d'être une question d'argent.",
+    bio: [
+      "Constance Grenouilleau a rejoint ARUM Gestion Privée en tant que Conseillère Gestion Privée en novembre 2026. Juriste de formation, elle est diplômée d'un Master Droit et Ingénierie du Patrimoine et d'un Mastère Spécialisé IMPI de KEDGE Business School. Son parcours en étude notariale, en banque privée puis en cabinet de conseil patrimonial lui a permis d'acquérir une vision complète des enjeux des clients, de l'organisation de leur patrimoine jusqu'à leur transmission.",
+      "Passionnée de triathlon, qu'elle pratique en compétition, Constance aborde chaque projet comme une course d'endurance : avec méthode, persévérance et l'envie d'aller jusqu'au bout.",
+    ],
+  },
+  {
     slug: "marie-fernandes",
     linkedin: "https://www.linkedin.com/in/marie-fernandes-47009b52/",
     name: "Marie Fernandes",
@@ -209,7 +221,7 @@ export const TEAM_PAGE = {
   lead: fr("Nous attachons beaucoup d'importance à la valeur et à la chaleur des relations humaines."),
   text: [
     "Vos réflexions sur les sujets patrimoniaux, souvent intimes, sont parfois difficiles à aborder et peuvent évoluer au gré de vos parcours de vie : notre équipe est constamment à votre écoute, anticipe vos interrogations et se rend totalement disponible.",
-    "Créée en 2014, l'équipe d'ARUM Gestion Privée compte aujourd'hui 7 personnes, chacune dédiée au service de nos clients et dotée d'un haut niveau de technicité et de valeur ajoutée dans son domaine d'expertise. Cette équipe, c'est le poumon d'ARUM Gestion Privée.",
+    "Créée en 2014, l'équipe d'ARUM Gestion Privée compte aujourd'hui 8 personnes, chacune dédiée au service de nos clients et dotée d'un haut niveau de technicité et de valeur ajoutée dans son domaine d'expertise. Cette équipe, c'est le poumon d'ARUM Gestion Privée.",
   ].map(fr),
   join: fr("Et vous spécialiser dans la stratégie patrimoniale"),
 };

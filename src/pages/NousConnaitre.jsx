@@ -26,7 +26,7 @@ export default function NousConnaitre() {
     <>
       <Seo
         title="Se connaître"
-        description="Une équipe de 7 personnes dédiée à l'organisation de votre patrimoine : découvrez les femmes et les hommes d'ARUM Gestion Privée."
+        description="Une équipe de 8 personnes dédiée à l'organisation de votre patrimoine : découvrez les femmes et les hommes d'ARUM Gestion Privée."
         jsonLd={TEAM_LD}
       />
 

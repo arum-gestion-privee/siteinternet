@@ -316,7 +316,7 @@ export function LicencesBand() {
 
 /** Toute l'équipe réunie (accueil, Se connaître, Initions un échange), Anne-Laure au centre, sous un filtre bleu. */
 const CROWD = ["vincent", "constance", "marie", "patrick", "anne-laure", "genevieve", "sandrine", "isabelle"].map(
-  (k) => TEAM.find((m) => m.slug.startsWith(k)) ?? { slug: k, photo: `/img/equipe/${k}.webp` },
+  (k) => TEAM.find((m) => m.slug.startsWith(k)),
 );
 export function TeamCrowd({ className = "", step, eager = false, reveal = false, title }) {
   return (
@@ -330,7 +330,7 @@ export function TeamCrowd({ className = "", step, eager = false, reveal = false,
       {title && <p className="crowd__title">{title}</p>}
       <div className="crowd">
         {CROWD.map((m, i) => (
-          <img key={m.slug} src={m.photo} alt="" loading={eager ? "eager" : "lazy"} className={`crowd__p crowd__p--${i}`} />
+          <img key={m.slug} src={m.crowdPhoto ?? m.photo} alt="" loading={eager ? "eager" : "lazy"} className={`crowd__p crowd__p--${i}`} />
         ))}
       </div>
     </div>

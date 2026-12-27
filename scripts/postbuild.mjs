@@ -63,7 +63,7 @@ const { HOME, TEAM, OBJECTIVES, APPROACH, VALUES, CONTACT, NEWS } = await import
 const { FAQ } = await import("../src/content/faq.js");
 const llms = `# ARUM Gestion Privée
 
-> Société de conseil en gestion de patrimoine fondée en 2014, située 82 avenue Marceau, 75008 Paris. Elle accompagne les entrepreneurs et les familles (plus de 100 accompagnés) dans l'organisation, la protection, l'optimisation et la transmission de leur patrimoine privé et professionnel. Équipe de 7 personnes, plus de 50 ans d'expérience cumulée.
+> Société de conseil en gestion de patrimoine fondée en 2014, située 82 avenue Marceau, 75008 Paris. Elle accompagne les entrepreneurs et les familles (plus de 100 accompagnés) dans l'organisation, la protection, l'optimisation et la transmission de leur patrimoine privé et professionnel. Équipe de 8 personnes, plus de 50 ans d'expérience cumulée.
 
 ${HOME.intro} ${HOME.strategy}
 
