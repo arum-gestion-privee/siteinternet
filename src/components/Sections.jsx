@@ -314,9 +314,9 @@ export function LicencesBand() {
   );
 }
 
-/** Toute l'équipe réunie (Se connaître, Initions un échange), Anne-Laure au centre, sous un filtre bleu. */
-const CROWD = ["vincent", "marie", "patrick", "anne-laure", "genevieve", "sandrine", "isabelle"].map((k) =>
-  TEAM.find((m) => m.slug.startsWith(k)),
+/** Toute l'équipe réunie (accueil, Se connaître, Initions un échange), Anne-Laure au centre, sous un filtre bleu. */
+const CROWD = ["vincent", "constance", "marie", "patrick", "anne-laure", "genevieve", "sandrine", "isabelle"].map(
+  (k) => TEAM.find((m) => m.slug.startsWith(k)) ?? { slug: k, photo: `/img/equipe/${k}.webp` },
 );
 export function TeamCrowd({ className = "", step, eager = false, reveal = false, title }) {
   return (

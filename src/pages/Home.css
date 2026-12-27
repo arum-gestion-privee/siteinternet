@@ -951,13 +951,14 @@
   opacity: 1;
   translate: 0 0;
 }
-.hx__team.is-in .crowd__p--3 { transition-delay: 0.1s; }
+.hx__team.is-in .crowd__p--4 { transition-delay: 0.1s; }
+.hx__team.is-in .crowd__p--3,
+.hx__team.is-in .crowd__p--5 { transition-delay: 0.35s; }
 .hx__team.is-in .crowd__p--2,
-.hx__team.is-in .crowd__p--4 { transition-delay: 0.35s; }
-.hx__team.is-in .crowd__p--1,
-.hx__team.is-in .crowd__p--5 { transition-delay: 0.6s; }
+.hx__team.is-in .crowd__p--6 { transition-delay: 0.6s; }
 .hx__team.is-in .crowd__p--0,
-.hx__team.is-in .crowd__p--6 { transition-delay: 0.85s; }
+.hx__team.is-in .crowd__p--1,
+.hx__team.is-in .crowd__p--7 { transition-delay: 0.85s; }
 @media (prefers-reduced-motion: reduce) {
   .hx__team .crowd__p {
     opacity: 1;
